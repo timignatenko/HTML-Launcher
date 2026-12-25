@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-TTn+aDDbVvso3ecH2P2Kf2aJdU5squu+xWMm6z2S8GY='; script-src 'sha256-/K1eidD7jaPErZHc1oKgvloQ+mKWeO4RuCaZ3IcU0po='; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>404 · HTML Launcher</title>
+<style>
+:root{color-scheme:light dark;--ink:#12151c;--soft:#4b5462;--paper:#f3f5f9;--btn:#12151c;--btn-ink:#fff}
+@media(prefers-color-scheme:dark){:root{--ink:#eef1f6;--soft:#b3bbc9;--paper:#0e1116;--btn:#eef1f6;--btn-ink:#12151c}}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;box-sizing:border-box;text-align:center;background:var(--paper);color:var(--ink);font:16.5px/1.55 Inter,system-ui,sans-serif}
+svg{width:56px;height:56px;margin-bottom:8px}
+h1{margin:0;font-size:clamp(27px,5.4vw,44px);line-height:1.1;letter-spacing:-.03em}
+p{margin:0 0 14px;color:var(--soft)}
+a{padding:14px 26px;border-radius:999px;background:var(--btn);color:var(--btn-ink);font-weight:600;font-size:15px;line-height:1.1;text-decoration:none}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#2f4de0"/><path d="M26 17.5 12.5 32 26 46.5M36.5 18v28L52 32z" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<h1>Page not found</h1>
+<p>This address does not exist.</p>
+<a href="/">Open HTML Launcher</a>
+<script>
+const words = {
+  de: ['Seite nicht gefunden', 'Diese Adresse gibt es nicht.', 'HTML Launcher öffnen'],
+  es: ['Página no encontrada', 'Esta dirección no existe.', 'Abrir HTML Launcher'],
+  fr: ['Page introuvable', 'Cette adresse n’existe pas.', 'Ouvrir HTML Launcher'],
+  pt: ['Página não encontrada', 'Este endereço não existe.', 'Abrir o HTML Launcher'],
+  ru: ['Страница не найдена', 'Такого адреса нет.', 'Открыть HTML Launcher'],
+  ja: ['ページが見つかりません', 'このアドレスは存在しません。', 'HTML Launcherを開く'],
+};
+let lang = '';
+try { lang = localStorage.getItem('htmllauncher.lang') || ''; } catch {}
+const link = document.querySelector('a');
+if (Object.hasOwn(words, lang)) {
+  document.documentElement.lang = lang;
+  [document.querySelector('h1').textContent, document.querySelector('p').textContent, link.textContent] = words[lang];
+}
+// A project site lives at user.github.io/repository/, any other site at the root
+const folder = location.pathname.split('/')[1];
+link.href = location.hostname.endsWith('.github.io') && folder ? `/${folder}/` : '/';
+</script>
+</body>
+</html>
